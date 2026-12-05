@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lock In</string>
+    <string name="service_summary">Closes the apps you chose to lock</string>
+    <string name="service_description">Lock In uses this to see which app is open, so it can close the apps you chose to lock. During a lock it also closes the Settings screens that could switch Lock In off. It does not read your messages, does not save what you do and has no internet access.</string>
+    <string name="admin_description">Stops Lock In from being uninstalled while you are locked. It gives Lock In no other powers over your phone.</string>
+</resources>

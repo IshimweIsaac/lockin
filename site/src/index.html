@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock In: lock the apps that steal your time</title>
+<meta name="description" content="A free Android app that locks the apps you choose. Once a lock starts, you can't undo it. Open source.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Lock In">
+<meta property="og:description" content="Lock the apps you choose. Once a lock starts, you can't undo it. Free and open source.">
+<meta property="og:image" content="https://lockin.isaacishimwe.com/shot-locked.png">
+<style>
+  :root { --bg:#0b0b0b; --card:#151515; --line:#262626; --text:#f2f2f2; --muted:#9a9a9a; --amber:#f5a524; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--amber); }
+  main { max-width:720px; margin:0 auto; padding:56px 22px 40px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:56px; }
+  header svg { width:30px; height:30px; }
+  header b { font-size:19px; letter-spacing:.2px; }
+  header nav { margin-left:auto; font-size:15px; }
+  header nav a { color:var(--muted); text-decoration:none; }
+  header nav a:hover { color:var(--text); }
+  h1 { font-size:clamp(38px,8vw,58px); line-height:1.05; margin:0 0 18px; letter-spacing:-1px; }
+  h2 { font-size:22px; margin:64px 0 14px; }
+  .lead { font-size:19px; color:#cfcfcf; max-width:560px; margin:0 0 30px; }
+  .get { display:inline-block; background:var(--amber); color:#000; font-weight:700; text-decoration:none; padding:15px 26px; border-radius:12px; font-size:17px; }
+  .get:active { transform:translateY(1px); }
+  .meta { color:var(--muted); font-size:14px; margin-top:12px; }
+  .meta code { font-size:12px; word-break:break-all; }
+  .shots { display:flex; gap:16px; margin:52px 0 0; overflow-x:auto; padding-bottom:6px; }
+  .shots img { width:220px; flex:none; border-radius:18px; border:1px solid var(--line); background:#000; }
+  ol, ul { padding-left:22px; margin:0; }
+  li { margin:0 0 10px; }
+  li b { color:var(--text); }
+  .muted { color:var(--muted); }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:14px; }
+  .box p { margin:0; }
+  footer { margin-top:72px; padding-top:22px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#f5a524" stroke-width="1.8" stroke-linecap="round"/><path d="M6 10.5h12a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5V12A1.5 1.5 0 0 1 6 10.5z" fill="#f5a524"/><path d="M12 14a1.4 1.4 0 0 1 .75 2.6V18h-1.5v-1.4A1.4 1.4 0 0 1 12 14z" fill="#0b0b0b"/></svg>
+    <b>Lock In</b>
+    <nav><a href="https://github.com/IshimweIsaac/lockin">Source code</a></nav>
+  </header>
+
+  <h1>Lock the apps that steal your time.</h1>
+  <p class="lead">Pick the apps. Pick how long. Once a lock starts, you can't undo it. No unlock button, no "5 more minutes".</p>
+  <a class="get" href="/lockin.apk" download>Download for Android</a>
+  <p class="meta">Version {{VERSION}} &middot; {{SIZE}} &middot; Android 8 or newer &middot; free, no ads, no account<br>
+  SHA-256 <code>{{SHA256}}</code></p>
+
+  <div class="shots">
+    <img src="/shot-home.png" alt="Lock In home screen showing a lock running" loading="lazy">
+    <img src="/shot-apps.png" alt="List of apps with tick boxes" loading="lazy">
+    <img src="/shot-locked.png" alt="Locked screen: Instagram is locked until 21:00" loading="lazy">
+  </div>
+
+  <h2>Why I made it</h2>
+  <p>I locked my own phone like this and it helped me a lot. Most blockers have an "unlock" button, so in a weak moment they don't work. I wanted something that holds when I don't. So I made it free for anyone who needs the same.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><b>Pick any app</b> from everything on your phone: TikTok, Instagram, YouTube, games, browsers.</li>
+    <li><b>Lock now</b> for 30 minutes up to 30 days.</li>
+    <li><b>Schedules</b> like "Mon to Fri, 08:00 to 17:00" or "every night 22:00 to 06:00".</li>
+    <li><b>No way back.</b> During a lock you can add apps or lock for longer. You can't remove, shorten or switch off anything.</li>
+    <li><b>Emergency PIN.</b> Someone you trust sets a PIN you don't know. In a real emergency they can end a lock.</li>
+    <li><b>Uninstall protection.</b> While you're locked, Lock In can't be uninstalled or switched off from Settings.</li>
+  </ul>
+
+  <h2>Install it</h2>
+  <ol>
+    <li>Tap <b>Download for Android</b> and open the file. If Android asks, allow your browser to install apps.</li>
+    <li>Open Lock In and <b>turn it on in Accessibility</b>. If the switch is grey (Android 13 and newer), go to <b>App info</b>, tap the <b>&#8942;</b> menu at the top right, choose <b>Allow restricted settings</b>, then try again.</li>
+    <li>Turn on <b>uninstall protection</b> and allow it to run in the background. On TECNO, Infinix, Xiaomi and Oppo phones, also allow <b>Auto-start</b> for Lock In in the phone manager app.</li>
+    <li>Choose your apps, then <b>Lock now</b> or add a schedule.</li>
+  </ol>
+  <p class="muted">Google Play Protect may warn you because the app is not from the Play Store. The full code is public, so anyone can check what it does.</p>
+
+  <h2>It won't break your phone</h2>
+  <div class="box"><p><b>Calls, SMS, emergency, SIM tools and mobile money, your keyboard, home screen and Settings can never be locked.</b> You can always make calls and get your codes.</p></div>
+  <div class="box"><p><b>Nothing locks forever.</b> A timer is at most 30 days, and schedules must leave at least one free hour every day.</p></div>
+  <div class="box"><p><b>If something goes wrong, your phone stays open.</b> An error in Lock In means it does nothing. It never traps you.</p></div>
+  <div class="box"><p><b>Private.</b> Lock In has no internet permission at all. It only sees the name of the app on screen, saves nothing about what you do and can't send anything anywhere.</p></div>
+  <div class="box"><p><b>Easy to remove.</b> When you're unlocked, tap "Uninstall Lock In" in the app.</p></div>
+
+  <h2>Honest limits</h2>
+  <p>No app can stop someone who really wants out. A factory reset or a computer can remove it. Lock In is for the weak moments. If you need more, give your PIN to someone you trust and lock your browsers too.</p>
+
+  <footer>
+    Made by <a href="https://isaacishimwe.com">Isaac Ishimwe</a> in Kigali. Open source under the MIT license: <a href="https://github.com/IshimweIsaac/lockin">github.com/IshimweIsaac/lockin</a>. Found a bug? <a href="https://github.com/IshimweIsaac/lockin/issues">Tell me here</a>.
+  </footer>
+</main>
+</body>
+</html>

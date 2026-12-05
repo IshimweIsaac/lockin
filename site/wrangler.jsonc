@@ -1,0 +1,9 @@
+{
+  // lockin.isaacishimwe.com: a static page plus the APK. Deploy with ../deploy.sh
+  "name": "lockin",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" },
+  "routes": [
+    { "pattern": "lockin.isaacishimwe.com", "custom_domain": true }
+  ]
+}

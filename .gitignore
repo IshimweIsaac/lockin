@@ -1,0 +1,8 @@
+build/
+*.keystore
+*.jks
+keys/
+site/lockin.apk
+site/.wrangler/
+node_modules/
+site/dist/
