@@ -24,7 +24,7 @@ I don't want this app to break anyone's phone, so these are hard rules in the co
 - **Schedules can never lock you forever.** Every day must keep at least one free hour, or the schedule is refused.
 - **If something goes wrong, the phone stays open.** Any error in the lock service means it does nothing. It never traps you.
 - **No internet permission.** Lock In can't send anything anywhere. It has no account, no ads and no tracking.
-- **Easy to remove when you're unlocked.** "Uninstall Lock In" in the app switches off the protection and removes it.
+- **You can always remove it when you're unlocked.** There is no uninstall button in the app on purpose. When no lock is running: Settings, Security, Device admin apps, switch off Lock In, then uninstall it like any other app.
 
 ## Install
 

@@ -102,8 +102,6 @@ public final class MainActivity extends Activity implements Store.Listener {
         col.addView(Ui.button(this, r.hasPin() ? "Emergency PIN: set" : "Emergency PIN: not set", false, v -> pin()));
         col.addView(strictRow());
 
-        col.addView(Ui.label(this, "Remove"));
-        col.addView(Ui.button(this, "Uninstall Lock In", false, v -> uninstall()));
 
         TextView foot = Ui.text(this, "Version " + version() + ". Free and open source.\ngithub.com/IshimweIsaac/lockin", 13, Ui.MUTED);
         foot.setPadding(0, Ui.dp(this, 28), 0, Ui.dp(this, 8));
@@ -348,28 +346,6 @@ public final class MainActivity extends Activity implements Store.Listener {
         c.addView(sw);
         c.addView(Ui.text(this, "During a lock, Settings screens that could switch off or uninstall Lock In are closed. The rest of Settings works.", 14, Ui.MUTED));
         return c;
-    }
-
-    private void uninstall() {
-        if (store.locked()) {
-            Ui.toast(this, "You can uninstall Lock In when the lock is over.");
-            return;
-        }
-        Ui.dialog(this).setTitle("Uninstall Lock In?")
-                .setMessage("This removes Lock In and all your locks. Your other apps are not touched.")
-                .setPositiveButton("Uninstall", (d, w) -> {
-                    DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE);
-                    if (dpm != null && Phone.adminOn(this)) dpm.removeActiveAdmin(Phone.admin(this));
-                    // Removing protection takes a moment to apply.
-                    handler.postDelayed(() -> {
-                        try {
-                            startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + getPackageName())));
-                        } catch (ActivityNotFoundException e) {
-                            appInfo();
-                        }
-                    }, 600);
-                })
-                .setNegativeButton("Cancel", null).show();
     }
 
     private void open(String url) {

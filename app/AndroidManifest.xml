@@ -4,8 +4,6 @@
 
     <!-- Lock In has no internet permission: it can't send anything anywhere. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <!-- Only for the "Uninstall Lock In" button, which removes this app and nothing else. -->
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <!-- Lets the app list show every app with an icon, without asking to see all packages. -->
     <queries>
