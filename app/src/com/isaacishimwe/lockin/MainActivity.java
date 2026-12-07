@@ -116,7 +116,8 @@ public final class MainActivity extends Activity implements Store.Listener {
         if (end > 0) {
             status.setText("Locked until " + Ui.when(end, store.zone()));
             status.setTextColor(Ui.AMBER);
-            statusSub.setText(Ui.left(end - now) + " left. " + store.rules.blocked.size() + " apps closed.");
+            int n = store.rules.blocked.size();
+            statusSub.setText(Ui.left(end - now) + " left. " + n + (n == 1 ? " app" : " apps") + " closed.");
         } else {
             status.setText("Unlocked");
             status.setTextColor(Ui.TEXT);
