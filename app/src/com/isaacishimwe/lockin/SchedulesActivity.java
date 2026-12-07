@@ -109,20 +109,17 @@ public final class SchedulesActivity extends Activity implements Store.Listener 
         box.addView(name);
 
         LinearLayout days = new LinearLayout(this);
-        days.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 4));
+        days.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 6));
+        days.setGravity(Gravity.CENTER_HORIZONTAL);
         String[] letters = {"M", "T", "W", "T", "F", "S", "S"};
         ToggleButton[] toggles = new ToggleButton[7];
         for (int i = 0; i < 7; i++) {
-            ToggleButton t = new ToggleButton(this);
-            t.setText(letters[i]);
-            t.setTextOn(letters[i]);
-            t.setTextOff(letters[i]);
-            t.setChecked((s.days & (1 << i)) != 0);
-            t.setMinWidth(0);
-            t.setMinimumWidth(0);
-            t.setPadding(0, 0, 0, 0);
+            ToggleButton t = Ui.dayToggle(this, letters[i], (s.days & (1 << i)) != 0);
             toggles[i] = t;
-            days.addView(t, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
+            int size = Ui.dp(this, 38);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
+            lp.setMargins(Ui.dp(this, 2), 0, Ui.dp(this, 2), 0);
+            days.addView(t, lp);
         }
         box.addView(days);
 

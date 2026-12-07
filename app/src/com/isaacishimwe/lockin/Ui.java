@@ -74,6 +74,36 @@ public final class Ui {
         });
     }
 
+    /** A day button: filled amber when picked, outlined when not, so the difference is obvious. */
+    public static android.widget.ToggleButton dayToggle(Context c, String letter, boolean on) {
+        android.widget.ToggleButton t = new android.widget.ToggleButton(c);
+        t.setText(letter);
+        t.setTextOn(letter);
+        t.setTextOff(letter);
+        t.setAllCaps(false);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setStateListAnimator(null);
+        GradientDrawable onBg = new GradientDrawable();
+        onBg.setShape(GradientDrawable.OVAL);
+        onBg.setColor(AMBER);
+        GradientDrawable offBg = new GradientDrawable();
+        offBg.setShape(GradientDrawable.OVAL);
+        offBg.setColor(CARD);
+        offBg.setStroke(dp(c, 1), LINE);
+        android.graphics.drawable.StateListDrawable bg = new android.graphics.drawable.StateListDrawable();
+        bg.addState(new int[]{android.R.attr.state_checked}, onBg);
+        bg.addState(new int[]{}, offBg);
+        t.setBackground(bg);
+        t.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{Color.BLACK, MUTED}));
+        t.setChecked(on);
+        t.setMinWidth(0);
+        t.setMinimumWidth(0);
+        t.setMinHeight(0);
+        t.setMinimumHeight(0);
+        t.setPadding(0, 0, 0, 0);
+        return t;
+    }
+
     public static TextView text(Context c, CharSequence s, float sp, int color) {
         TextView t = new TextView(c);
         t.setText(s);

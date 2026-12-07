@@ -11,7 +11,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import com.isaacishimwe.lockin.core.Packages;
 import com.isaacishimwe.lockin.core.Rules;
 
-import java.util.List;
+import java.util.ArrayDeque;
 import java.util.Set;
 
 /**
@@ -28,6 +28,7 @@ public final class LockService extends AccessibilityService {
     private static final long SCAN_GAP_MS = 400;
     private static final long BLOCK_GAP_MS = 800;
     private static final long KEYBOARDS_REFRESH_MS = 10 * 60_000;
+    private static final int MAX_NODES = 1500;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Store store;
@@ -115,14 +116,22 @@ public final class LockService extends AccessibilityService {
         }
     }
 
+    /**
+     * True if the screen shows the exact text "Lock In". Walks the screen's elements itself, because
+     * newer Settings pages (Jetpack Compose) don't answer findAccessibilityNodeInfosByText.
+     * Bounded, so a huge screen can't slow the phone down.
+     */
     private boolean showsUs(AccessibilityNodeInfo root) {
         if (root == null) return false;
-        List<AccessibilityNodeInfo> hits = root.findAccessibilityNodeInfosByText(Packages.APP_LABEL);
-        if (hits == null) return false;
-        for (AccessibilityNodeInfo n : hits) {
-            if (n != null && (Packages.isOurLabel(n.getText()) || Packages.isOurLabel(n.getContentDescription()))) {
-                return true;
-            }
+        ArrayDeque<AccessibilityNodeInfo> queue = new ArrayDeque<>();
+        queue.add(root);
+        int seen = 0;
+        while (!queue.isEmpty() && seen < MAX_NODES) {
+            AccessibilityNodeInfo n = queue.poll();
+            seen++;
+            if (n == null) continue;
+            if (Packages.isOurLabel(n.getText()) || Packages.isOurLabel(n.getContentDescription())) return true;
+            for (int i = 0, c = n.getChildCount(); i < c; i++) queue.add(n.getChild(i));
         }
         return false;
     }
@@ -132,17 +141,43 @@ public final class LockService extends AccessibilityService {
         if (pkg.equals(lastBlockedPkg) && now - lastBlockAt < BLOCK_GAP_MS) return;
         lastBlockedPkg = pkg;
         lastBlockAt = now;
-        performGlobalAction(GLOBAL_ACTION_HOME);
+        // The "locked" page opens on top of the app, which pauses it. Going home first would race
+        // with it: on a slow phone the home screen can land after the page and hide it.
         Intent i = new Intent(this, BlockedActivity.class)
                 .putExtra(BlockedActivity.EXTRA_PKG, pkg)
                 .putExtra(BlockedActivity.EXTRA_WHY, why)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
                         | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+        boolean started;
         try {
             startActivity(i);
-        } catch (RuntimeException ignored) {
-            // Going home already closed the app.
+            started = true;
+        } catch (RuntimeException e) {
+            started = false;
         }
+        if (!started) {
+            performGlobalAction(GLOBAL_ACTION_HOME);
+            return;
+        }
+        // Safety net: if the phone refused to show our page, the app is still in front. Go home.
+        handler.postDelayed(() -> {
+            try {
+                AccessibilityNodeInfo root = getRootInActiveWindow();
+                if (root != null && root.getPackageName() != null && pkg.equals(root.getPackageName().toString())
+                        && store.locked()) {
+                    // The app pushed itself back on top (some apps open a second screen at start).
+                    // Go home, then show the page once more so the person knows why.
+                    performGlobalAction(GLOBAL_ACTION_HOME);
+                    handler.postDelayed(() -> {
+                        try {
+                            if (store.locked()) startActivity(i);
+                        } catch (RuntimeException ignored) {
+                        }
+                    }, 900);
+                }
+            } catch (RuntimeException ignored) {
+            }
+        }, 1500);
     }
 
     @Override
