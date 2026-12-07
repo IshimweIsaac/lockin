@@ -19,7 +19,7 @@ Download: **https://lockin.isaacishimwe.com**
 
 I don't want this app to break anyone's phone, so these are hard rules in the code:
 
-- **Calls, SMS, emergency, SIM tools (mobile money), the keyboard, your home screen and Settings can never be locked.** You can always call and receive codes.
+- **Calls, SMS, emergency, SIM tools (mobile money), the keyboard, the clock (alarms), your home screen and Settings can never be locked.** You can always call and receive codes.
 - **A timer lock is at most 30 days.**
 - **Schedules can never lock you forever.** Every day must keep at least one free hour, or the schedule is refused.
 - **If something goes wrong, the phone stays open.** Any error in the lock service means it does nothing. It never traps you.

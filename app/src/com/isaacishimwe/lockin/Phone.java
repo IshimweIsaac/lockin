@@ -106,7 +106,7 @@ public final class Phone {
             }
             String why = null;
             if (pkg.equals(c.getPackageName())) why = "This app";
-            else if (open.contains(pkg)) why = "Always open: calls, messages and settings must keep working";
+            else if (open.contains(pkg)) why = "Always open: calls, messages, alarms and settings must keep working";
             (why == null ? lockable : fixed).add(new App(pkg, label, why));
         }
         Collections.sort(lockable, (a, b) -> a.label.compareToIgnoreCase(b.label));

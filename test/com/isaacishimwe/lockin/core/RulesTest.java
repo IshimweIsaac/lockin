@@ -151,6 +151,7 @@ public final class RulesTest {
                 && Packages.isSystemControlScreen("com.google.android.packageinstaller"));
         check("normal app not watched", !Packages.isSystemControlScreen("com.whatsapp"));
         check("dialer always open", Packages.ALWAYS_OPEN.contains("com.google.android.dialer"));
+        check("clock always open", Packages.ALWAYS_OPEN.contains("com.transsion.deskclock"));
         check("contacts always open", Packages.ALWAYS_OPEN.contains("com.google.android.contacts"));
 
         System.out.println(passed + " passed, " + failed + " failed");

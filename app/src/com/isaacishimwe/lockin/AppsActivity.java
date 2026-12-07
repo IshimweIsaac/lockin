@@ -110,7 +110,7 @@ public final class AppsActivity extends Activity {
 
     private void toggle(Phone.App a) {
         if (a.alwaysOpen != null) {
-            Ui.toast(this, a.alwaysOpen.equals("This app") ? "Lock In can't lock itself." : a.label + " always stays open so calls, messages and settings keep working.");
+            Ui.toast(this, a.alwaysOpen.equals("This app") ? "Lock In can't lock itself." : a.label + " always stays open so calls, messages, alarms and settings keep working.");
             return;
         }
         if (store.rules.blocked.contains(a.pkg)) {
